@@ -1,0 +1,16 @@
+CAPI=2:
+
+name: "::xbc_testbench_utils_pkg:0.1.0"
+description: "XBC Testbench Utility Package"
+
+filesets:
+  src_files:
+    files:
+      - "src/xbc_text_utils_pkg.vhd"
+      - "src/xbc_testbench_shared_pkg.vhd"
+      - "src/xbc_testbench_utils_pkg.vhd"
+    file_type: "vhdlSource-2008"
+
+targets:
+    filesets:
+      - "src_files"
