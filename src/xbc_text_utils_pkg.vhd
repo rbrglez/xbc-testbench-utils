@@ -10,7 +10,7 @@ use ieee.std_logic_1164.all;
 library std;
 use std.textio.all;
 
-package xbc_text_util_pkg is
+package xbc_text_utils_pkg is
 
    -- prints a message to the screen
    procedure print(message : string);
@@ -122,9 +122,9 @@ package xbc_text_util_pkg is
    procedure str_write(file out_file :    text;
                       new_string    : in string);
 
-end xbc_text_util_pkg;
+end xbc_text_utils_pkg;
 
-package body xbc_text_util_pkg is
+package body xbc_text_utils_pkg is
 
    -- prints message to the screen
    procedure print(message : string) is
@@ -345,7 +345,7 @@ package body xbc_text_util_pkg is
       for i in s'range loop
          tmp := int(s(i));
          assert (tmp < base and tmp >= 0) report
-            "xbc_text_util_pkg::int(string, integer): Input string (" & s & ") " &
+            "xbc_text_utils_pkg::int(string, integer): Input string (" & s & ") " &
             "has character (" & s(i) & ") outside of base (" & str(base) & ") character set."
             severity error;
          ret := ret * base + tmp;
@@ -726,4 +726,4 @@ package body xbc_text_util_pkg is
    end str_write;
 
 
-end xbc_text_util_pkg;
+end xbc_text_utils_pkg;

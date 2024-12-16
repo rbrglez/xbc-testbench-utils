@@ -11,7 +11,7 @@ library ieee;
 use ieee.std_logic_1164.all;
 
 library work;
-use work.xbc_text_util_pkg.all;
+use work.xbc_text_utils_pkg.all;
 use work.xbc_testbench_shared_pkg.all;
 
 package xbc_testbench_utils_pkg is
