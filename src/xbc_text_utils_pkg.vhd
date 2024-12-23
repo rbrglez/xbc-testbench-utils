@@ -384,11 +384,17 @@ package body xbc_text_utils_pkg is
 
    -- converts a std_logic_vector into a hex string.
    function hstr(slv : std_logic_vector) return string is
-      constant hexlen  : integer                                 := slv'length/4 when slv'length mod 4 = 0 else slv'length/4 +1;
+      variable hexlen  : integer;
       variable longslv : std_logic_vector(slv'length+3 downto 0) := (others => '0');
       variable hex     : string(1 to hexlen);
       variable fourbit : std_logic_vector(3 downto 0);
    begin
+      if (slv'length mod 4 = 0) then
+         hexlen := slv'length / 4;
+      else
+         hexlen := slv'length / 4 + 1;
+      end if;
+
       longslv(slv'length-1 downto 0) := slv;
       for i in (hexlen -1) downto 0 loop
          fourbit := longslv(((i*4)+3) downto (i*4));
