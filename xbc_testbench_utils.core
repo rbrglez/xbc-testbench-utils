@@ -1,6 +1,6 @@
 CAPI=2:
 
-name: "::xbc_testbench_utils:0.1.0"
+name: "xbc:utils:testbench_utils:0.1.0"
 description: "XBC Testbench Utility Package"
 
 filesets:
@@ -12,6 +12,17 @@ filesets:
     file_type: "vhdlSource-2008"
 
 targets:
-  default:
+  default: &default
     filesets:
       - "src_files"
+
+  project:
+    <<: *default
+    toplevel: "xbc_testbench_utils_pkg"
+    default_tool: "vivado"
+    tools:
+      vivado:
+        synth: "none"
+        pnr: "none"
+        source_mgmt_mode: "All"
+
