@@ -8,30 +8,30 @@ library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 
-package xbc_testbench_shared_pkg is
+package testbench_shared_pkg is
 
    -----------------------------------------------------------------------------
    -- Global error counter
    -----------------------------------------------------------------------------
 
    -- protected data type for error counter
-   type ErrorCntProtectedType is protected
+   type error_cnt_t is protected
       impure function get return natural;
       procedure       set (val : natural := 0);
       procedure       increment (val : natural := 1);
       procedure       decrement (val : natural := 1);
-   end protected ErrorCntProtectedType;
+   end protected error_cnt_t;
 
-end xbc_testbench_shared_pkg;
+end testbench_shared_pkg;
 
-package body xbc_testbench_shared_pkg is
+package body testbench_shared_pkg is
 
    -------------------------------------------------------------------------------------------------
    -- Global error counter
    -------------------------------------------------------------------------------------------------
 
    -- protected data type for error counter
-   type ErrorCntProtectedType is protected body
+   type error_cnt_t is protected body
       variable cnt_v : natural := 0;
       -- getter
       impure function get return natural is
@@ -56,6 +56,6 @@ package body xbc_testbench_shared_pkg is
       begin
          cnt_v := cnt_v - val;
       end procedure decrement;
-   end protected body ErrorCntProtectedType;
+   end protected body error_cnt_t;
 
-end package body xbc_testbench_shared_pkg;
+end package body testbench_shared_pkg;
