@@ -1,3 +1,13 @@
+----------------------------------------------------------------------------------------------------
+-- @brief Testbench Utility Testbench Package Test
+--
+-- @author Rene Brglez <rene.brglez@gmail.com>
+--
+-- @license
+-- This project is licensed under the MIT License.
+-- See the LICENSE file in the root of this repository for full details.
+----------------------------------------------------------------------------------------------------
+
 library std;
 
 library ieee;

@@ -2,6 +2,10 @@
 -- @brief Standard Testbench Utility Package
 --
 -- @author Rene Brglez <rene.brglez@gmail.com>
+--
+-- @license
+-- This project is licensed under the MIT License.
+-- See the LICENSE file in the root of this repository for full details.
 ----------------------------------------------------------------------------------------------------
 library std;
 
@@ -72,8 +76,8 @@ package testbench_utils_pkg is
       );
 
    procedure tb_check (
-         constant got       : in time;         -- observed value
-         constant expected  : in time;         -- reference value
+         constant got       : in time;            -- observed value
+         constant expected  : in time;            -- reference value
          constant msg       : in string  := "";   -- error string
          constant time_unit : in string  := "ns"; -- time unit
          constant debug     : in boolean := false -- optional debug
@@ -251,8 +255,8 @@ package body testbench_utils_pkg is
    end tb_check;
 
    procedure tb_check(
-         constant got       : in time;         -- observed value
-         constant expected  : in time;         -- reference value
+         constant got       : in time;            -- observed value
+         constant expected  : in time;            -- reference value
          constant msg       : in string  := "";   -- error string
          constant time_unit : in string  := "ns"; -- time unit
          constant debug     : in boolean := false -- optional debug
@@ -263,7 +267,7 @@ package body testbench_utils_pkg is
    begin
       tb_check_generic(str(got), str(expected), proc_name, error_log_msg, debug_log_msg, time_unit, debug);
    end tb_check;
-   
+
    -------------------------------------------------------------------------------------------------
    -- Others
    -------------------------------------------------------------------------------------------------
