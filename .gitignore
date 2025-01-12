@@ -1,2 +1,4 @@
 build/
 fusesoc.conf
+
+__pycache__/
