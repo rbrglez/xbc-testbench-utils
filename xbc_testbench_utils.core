@@ -1,17 +1,68 @@
 CAPI=2:
 
-name: "::xbc_testbench_utils:0.1.0"
+################################################################################
+# Header
+################################################################################
+name: "xbc:utils:testbench_utils:0.2.0"
 description: "XBC Testbench Utility Package"
 
+################################################################################
+# Filesets
+################################################################################
 filesets:
   src_files:
     files:
-      - "src/xbc_text_utils_pkg.vhd"
-      - "src/xbc_testbench_shared_pkg.vhd"
-      - "src/xbc_testbench_utils_pkg.vhd"
+      - "src/text_utils_pkg.vhd"
+      - "src/testbench_shared_pkg.vhd"
+      - "src/testbench_utils_pkg.vhd"
+      - "src/log_utils_pkg.vhd"
+      - "src/xbc_testbench_context.vhd"
+    file_type: "vhdlSource-2008"
+    logical_name: "xbc"
+
+  sim_files:
+    files:
+      - "sim/testbench_utils_pkg_tb.vhd"
     file_type: "vhdlSource-2008"
 
+################################################################################
+# Parameters
+################################################################################
+parameters:
+  G_TEST_CASE:
+    datatype    : str
+    description : Select which test case to run
+    paramtype   : generic
+
+################################################################################
+# Targets
+################################################################################
 targets:
-  default:
+  default: &default
     filesets:
       - "src_files"
+
+  project:
+    <<: *default
+    filesets_append:
+      - "sim_files"
+    toplevel: "testbench_utils_pkg_tb"
+    default_tool: "vivado"
+    tools:
+      vivado:
+        synth: "none"
+        pnr: "none"
+        source_mgmt_mode: "All"
+
+  sim:
+    <<: *default
+    filesets_append:
+      - "sim_files"
+    toplevel: "testbench_utils_pkg_tb"
+    default_tool: "ghdl"
+    parameters:
+      - "G_TEST_CASE"
+    tools:
+      ghdl:
+        run_options:
+          - "--wave=wave.ghw"
